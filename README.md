@@ -148,7 +148,7 @@ place an order to oms
 | --- | --- | --- | ---|
 | buy_or_sell | ```string``` | False | B -> BUY, S -> SELL |
 | product_type | ```string```| False | C / M / H Product name (Select from ‘prarr’ Array provided in User Details response, and if same is allowed for selected, exchange. Show product display name, for user to select, and send corresponding prd in API call) |
-| exchange | ```string``` | False | Exchange NSE  / NFO / BSE / CDS |
+| exchange | ```string``` | False | Exchange NSE  / NFO / BSE / BFO |
 | tradingsymbol | ```string``` | False | Unique id of contract on which order to be placed. (use url encoding to avoid special char error for symbols like M&M |
 | quantity | ```integer``` | False | order quantity   |
 | discloseqty | ```integer``` | False | order disc qty |
@@ -165,7 +165,7 @@ modify the quantity pricetype or price of an order
 | Param | Type | Optional |Description |
 | --- | --- | --- | ---|
 | orderno | ```string``` | False | orderno to be modified |
-| exchange | ```string``` | False | Exchange NSE  / NFO / BSE / CDS |
+| exchange | ```string``` | False | Exchange NSE  / NFO / BSE / BFO |
 | tradingsymbol | ```string``` | False | Unique id of contract on which order to be placed. (use url encoding to avoid special char error for symbols like M&M |
 | newquantity | ```integer``` | False | new order quantity   |
 | newprice_type | ```string```| False | PriceType enum class |
@@ -424,7 +424,7 @@ the response is as follows,
 
 | Param | Type | Optional |Description |
 | --- | --- | --- | ---|
-| exch | ```string``` | True | Exchange NSE  / NFO / BSE / CDS |
+| exch | ```string``` | True | Exchange NSE  / NFO / BSE / BFO |
 | tsym | ```string``` | True | Trading Symbol is the readable Unique id of contract/scrip |
 | token | ```string``` | True | Unique Code of contract/scrip |
 | pp | ```string``` | True | price precision, in case of cds its 4 ie 100.1234 |
@@ -438,7 +438,7 @@ gets the complete details and its properties
 
 | Param | Type | Optional |Description |
 | --- | --- | --- | ---|
-| exchange | ```string``` | True | Exchange NSE  / NFO / BSE / CDS |
+| exchange | ```string``` | True | Exchange NSE  / NFO / BSE / BFO |
 | token | ```string``` | True | token number of the contract|
 
 the response is as follows,
@@ -495,7 +495,7 @@ gets the complete details and its properties
 
 | Param | Type | Optional |Description |
 | --- | --- | --- | ---|
-| exchange | ```string``` | True | Exchange NSE  / NFO / BSE / CDS |
+| exchange | ```string``` | True | Exchange NSE  / NFO / BSE / BFO |
 | token | ```string``` | True | token number of the contract|
 
 the response is as follows,
@@ -508,7 +508,7 @@ the response is as follows,
 
 | Param | Type | Optional |Description |
 | --- | --- | --- | ---|
-| exch | ```string``` | True | Exchange NSE  / NFO / BSE / CDS |
+| exch | ```string``` | True | Exchange NSE  / NFO / BSE / BFO |
 | tsym | ```string``` | True | Trading Symbol is the readable Unique id of contract/scrip |
 | cname | ```string``` | True | Company Name |
 | symname| ```string``` | True |Symbol Name |
@@ -566,7 +566,7 @@ gets the chart date for the symbol
 
 | Param | Type | Optional |Description |
 | --- | --- | --- | ---|
-| exchange | ```string``` | True | Exchange NSE  / NFO / BSE / CDS |
+| exchange | ```string``` | True | Exchange NSE  / NFO / BSE / BFO |
 | token | ```string``` | True | token number of the contract|
 | starttime | ```string``` | True | Start time (seconds since 1 jan 1970) |
 | endtime | ```string``` | False | End Time (seconds since 1 jan 1970)|
@@ -609,7 +609,7 @@ gets the chart date for the symbol
 
 | Param | Type | Optional |Description |
 | --- | --- | --- | ---|
-| exchange | ```string``` | False | Exchange (UI need to check if exchange in NFO / CDS / MCX / or any other exchange which has options, if not don't allow)|
+| exchange | ```string``` | False | Exchange (UI need to check if exchange in NFO / BFO / MCX / or any other exchange which has options, if not don't allow)|
 | tradingsymbol | ```string``` | False | Trading symbol of any of the option or future. Option chain for that underlying will be returned. (use url encoding to avoid special char error for symbols like M&M)|
 | strikeprice | ```float``` | False | Mid price for option chain selection|
 | count | ```int``` | True | Number of strike to return on one side of the mid price for PUT and CALL.  (example cnt is 4, total 16 contracts will be returned, if cnt is is 5 total 20 contract will be returned)|
